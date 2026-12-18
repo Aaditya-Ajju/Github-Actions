@@ -1,0 +1,18 @@
+name: first workflow
+
+on: push
+
+jobs:
+  first-job:
+  runs-on: ubintu-latest
+  steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        node-version: '24'
+        cache: npm
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Make recat build
+      run: npm run build
